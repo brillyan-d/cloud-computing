@@ -1,0 +1,40 @@
+# Environment & Local Configs
+.env
+.env.*
+!.env.example
+*.local
+
+# Dependencies
+node_modules/
+venv/
+.venv/
+env/
+vendor/
+
+# Build Outputs
+dist/
+dist-ssr/
+build/
+
+# Logs & Temporary Dev Outputs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+dev_check.txt
+dev_out.txt
+
+# Backup Files
+*.backup
+*.bak
+
+# Editor & OS Files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.sw?
