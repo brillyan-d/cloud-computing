@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import KlopLogo from './KlopLogo'
+import ServerBadge from './ServerBadge'
 
 export default function Header({
   coinBalance,
@@ -10,6 +11,7 @@ export default function Header({
   userRole,
   activeTab,
   onTabChange,
+  serverInfo,
 }) {
   const navigate = useNavigate()
 
@@ -24,6 +26,7 @@ export default function Header({
       <div className="app-header__inner">
         <div className="app-header__left">
           <KlopLogo size="sm" />
+          <ServerBadge serverInfo={serverInfo} variant="navbar" />
 
           {userRole === 'owner' && onTabChange && (
             <nav className="header-nav" aria-label="Navigasi utama">

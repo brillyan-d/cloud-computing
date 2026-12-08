@@ -25,10 +25,10 @@ export default function DoodleBackground() {
             <path
               d="M 48 0 L 0 0 0 48"
               fill="none"
-              stroke="#C4BBA8"
+              stroke="var(--grid-line-color, #C4BBA8)"
               strokeWidth="1"
             />
-            <circle cx="0" cy="0" r="1.6" fill="#CC9900" opacity="0.48" />
+            <circle cx="0" cy="0" r="1.6" fill="var(--grid-dot-color, #CC9900)" opacity="0.48" />
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#arch-grid)" />

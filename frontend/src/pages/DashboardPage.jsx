@@ -6,7 +6,7 @@ import TopUpModal from '../components/TopUpModal'
 import DoodleBackground from '../components/DoodleBackground'
 import TeamManagement from '../components/TeamManagement'
 
-export default function DashboardPage() {
+export default function DashboardPage({ serverInfo }) {
   const [coinBalance, setCoinBalance] = useState(0)
   const [loadingBalance, setLoadingBalance] = useState(true)
   const [showTopUp, setShowTopUp] = useState(false)
@@ -89,6 +89,7 @@ export default function DashboardPage() {
         userRole={user.role}
         activeTab={activeTab}
         onTabChange={setActiveTab}
+        serverInfo={serverInfo}
       />
 
       <main className="dashboard-main">
@@ -122,7 +123,7 @@ export default function DashboardPage() {
                   userRole={user.role}
                 />
               ) : (
-                <TeamManagement />
+                <TeamManagement isDark={serverInfo?.theme === 'dark'} />
               )}
             </div>
           ) : (

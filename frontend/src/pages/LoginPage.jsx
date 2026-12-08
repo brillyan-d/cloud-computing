@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import api from '../lib/api'
 import KlopLogo from '../components/KlopLogo'
 import DoodleBackground from '../components/DoodleBackground'
+import ServerBadge from '../components/ServerBadge'
 
-export default function LoginPage() {
+export default function LoginPage({ serverInfo }) {
   const navigate = useNavigate()
   const [isRegister, setIsRegister] = useState(false)
   const [username, setUsername] = useState('')
@@ -46,7 +47,10 @@ export default function LoginPage() {
         {/* Left Showcase Panel */}
         <section className="auth-showcase">
           <div>
-            <KlopLogo size="lg" />
+            <div className="auth-showcase__top">
+              <KlopLogo size="lg" />
+              <ServerBadge serverInfo={serverInfo} variant="login" />
+            </div>
             <h1 className="auth-showcase__headline">
               Satukan data presensi dan payroll dalam satu alur kerja presisi.
             </h1>

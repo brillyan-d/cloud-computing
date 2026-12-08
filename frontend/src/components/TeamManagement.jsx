@@ -27,7 +27,7 @@ function MapController({ lat, lng, setPosition }) {
   return null
 }
 
-export default function TeamManagement() {
+export default function TeamManagement({ isDark = false }) {
   const [employees, setEmployees] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -320,7 +320,12 @@ export default function TeamManagement() {
                   <Circle
                     center={[storeLat, storeLong]}
                     radius={parseInt(radiusMeters) || 100}
-                    pathOptions={{ color: '#CC9900', fillColor: '#FFDB58', fillOpacity: 0.22, weight: 2.5 }}
+                    pathOptions={{
+                      color: isDark ? '#38BDF8' : '#CC9900',
+                      fillColor: isDark ? '#7DD3FC' : '#FFDB58',
+                      fillOpacity: 0.22,
+                      weight: 2.5,
+                    }}
                   />
                 )}
               </MapContainer>
