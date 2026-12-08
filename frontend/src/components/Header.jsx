@@ -25,8 +25,10 @@ export default function Header({
     <header className="app-header">
       <div className="app-header__inner">
         <div className="app-header__left">
-          <KlopLogo size="sm" />
-          <ServerBadge serverInfo={serverInfo} variant="navbar" />
+          <div className="app-header__brand">
+            <KlopLogo size="sm" />
+            <ServerBadge serverInfo={serverInfo} variant="navbar" />
+          </div>
 
           {userRole === 'owner' && onTabChange && (
             <nav className="header-nav" aria-label="Navigasi utama">

@@ -360,6 +360,13 @@ body {
   gap: var(--space-5);
 }
 
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
 .app-header__actions {
   display: flex;
   align-items: center;
@@ -2212,7 +2219,7 @@ body {
 
 .auth-showcase__top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
   flex-wrap: wrap;
@@ -2263,9 +2270,9 @@ body {
 }
 
 [data-theme="dark"] .server-badge {
-  background: var(--bg-tertiary);
-  border-color: rgba(56, 189, 248, 0.38);
-  box-shadow: 0 2px 10px rgba(2, 6, 23, 0.4);
+  background: rgba(11, 17, 32, 0.88);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 2px 10px rgba(2, 6, 23, 0.45);
 }
 
 [data-theme="dark"] .server-badge__dot {
@@ -2273,11 +2280,15 @@ body {
   box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
 }
 
+[data-theme="dark"] .server-badge__name {
+  color: var(--text-primary);
+}
+
 [data-theme="dark"] .server-badge__theme {
   color: var(--color-action-light);
 }
 
-@media (max-width: 480px) {
+@media (max-width: 1024px) {
   .server-badge--navbar .server-badge__sep,
   .server-badge--navbar .server-badge__theme {
     display: none;
@@ -2348,10 +2359,31 @@ body {
   background: rgba(11, 17, 32, 0.88);
 }
 
+[data-theme="dark"] .header-nav__btn:hover {
+  color: var(--text-primary);
+  background: rgba(36, 51, 77, 0.6);
+}
+
 [data-theme="dark"] .header-nav__btn--active,
+[data-theme="dark"] .header-nav__btn--active:hover,
 [data-theme="dark"] .mobile-nav__btn--active {
   background: var(--color-action);
   color: #0B1120;
+}
+
+[data-theme="dark"] .auth-segmented {
+  background: var(--bg-primary);
+  border-color: var(--border-subtle);
+}
+
+[data-theme="dark"] .auth-segmented__btn:hover:not(.auth-segmented__btn--active) {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .auth-segmented__btn--active {
+  background: var(--bg-tertiary);
+  color: var(--color-action-light);
+  border: 1px solid rgba(56, 189, 248, 0.35);
 }
 
 [data-theme="dark"] .user-avatar {
@@ -2536,6 +2568,11 @@ body {
 
 [data-theme="dark"] .summary-chip--gold {
   border-color: rgba(56, 189, 248, 0.45);
+  color: var(--color-action-light);
+}
+
+[data-theme="dark"] .position-chip {
+  color: #CBD5E1;
 }
 
 [data-theme="dark"] .emp-avatar {
@@ -2560,6 +2597,10 @@ body {
 /* Modals & Packages */
 [data-theme="dark"] .modal-backdrop {
   background: rgba(2, 6, 23, 0.72);
+}
+
+[data-theme="dark"] .package-card:hover:not(:disabled) {
+  background: var(--bg-tertiary);
 }
 
 [data-theme="dark"] .package-card--popular {
@@ -2608,6 +2649,19 @@ body {
 
 [data-theme="dark"] .leaflet-control-attribution a {
   color: var(--color-action-light);
+}
+
+[data-theme="dark"] .leaflet-popup-content-wrapper,
+[data-theme="dark"] .leaflet-popup-tip {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+}
+
+[data-theme="dark"] .leaflet-bar a {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border-color: var(--border-default);
 }
 
 /* Card Doodle Finishing System — Dark Mode Sky Cyan + Slate */

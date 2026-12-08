@@ -17,7 +17,7 @@ function App() {
         const data = await res.json()
         if (!active) return
 
-        const theme = data?.theme === 'dark' ? 'dark' : 'light'
+        const theme = String(data?.theme || '').trim().toLowerCase() === 'dark' ? 'dark' : 'light'
         document.documentElement.setAttribute('data-theme', theme)
         setServerInfo({
           server: data?.server || '',
