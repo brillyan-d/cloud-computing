@@ -33,3 +33,11 @@ app.get('/', (req, res) => {
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
+const os = require('os');
+
+app.get('/api/server-info', (req, res) => {
+  res.json({
+    server: process.env.SERVER_NAME || os.hostname(),
+    theme: process.env.APP_THEME || 'light'
+  });
+});
